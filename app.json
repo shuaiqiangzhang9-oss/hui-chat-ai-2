@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/game/game"
+  ],
+  "window": {
+    "navigationBarTitleText": "锦绣斗地主",
+    "navigationBarBackgroundColor": "#075b3e",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#075b3e"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

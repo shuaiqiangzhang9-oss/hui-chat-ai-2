@@ -1,0 +1,14 @@
+{
+  "description": "锦绣斗地主联网原型",
+  "miniprogramRoot": "./",
+  "projectname": "jinxiu-doudizhu",
+  "appid": "touristappid",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": false
+  },
+  "compileType": "miniprogram"
+}

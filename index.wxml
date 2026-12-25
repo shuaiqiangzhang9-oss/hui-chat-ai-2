@@ -1,0 +1,7 @@
+<view class="panel">
+  <view style="font-size:48rpx;text-align:center;color:#ffe08a;font-weight:bold">♠ 锦绣斗地主 ♥</view>
+  <view style="text-align:center;margin:32rpx 0">三人真人联网对战 · 体验原型</view>
+  <button class="btn" bindtap="match">快速匹配</button>
+  <view style="text-align:center;color:#d6ebdf">当前在线排队：{{queueCount}} 人</view>
+  <view style="font-size:24rpx;color:#f8d88a;margin-top:36rpx">提示：需要三个不同客户端同时在线才能匹配成桌。</view>
+</view>
