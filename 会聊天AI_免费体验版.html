@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171426"><title>会聊天 AI</title>
+<style>
+:root{--bg:#f5f3fa;--ink:#211d31;--muted:#817b91;--purple:#7558df;--pink:#f17ca8;--line:#ece8f3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.app{max-width:760px;margin:auto;min-height:100vh;padding:22px 16px 40px}
+header{background:linear-gradient(135deg,#211a3b,#5841a3 62%,#b66b9a);color:white;border-radius:26px;padding:24px 22px;box-shadow:0 12px 30px #4c347526}
+.brand{font-size:13px;opacity:.8;letter-spacing:2px}.hero{font-size:28px;font-weight:800;margin:10px 0 7px}.sub{font-size:14px;opacity:.85;line-height:1.6}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.pill{border:1px solid #ffffff55;border-radius:99px;padding:7px 11px;font-size:12px;background:#ffffff14}
+.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:16px;box-shadow:0 5px 18px #34264b08}
+h2{font-size:16px;margin:0 0 13px}.hint{font-size:12px;color:var(--muted);font-weight:400}
+textarea{width:100%;min-height:118px;resize:vertical;border:1px solid #e5dfef;border-radius:15px;padding:13px;font:15px/1.7 inherit;outline:none;color:var(--ink);background:#fcfbfe}
+textarea:focus{border-color:#9b87ed;box-shadow:0 0 0 3px #7558df14}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tag{border:1px solid #e7e1f0;background:#fff;border-radius:99px;padding:9px 13px;color:#615a70;font-size:13px;cursor:pointer}.tag.active{background:#eee9ff;border-color:#9c88ed;color:#5c43c6;font-weight:700}
+button{font:inherit;cursor:pointer}.primary{width:100%;border:0;border-radius:15px;padding:14px;background:linear-gradient(100deg,#7558df,#a16cdb);color:white;font-weight:700;margin-top:15px;box-shadow:0 8px 18px #7558df30}
+.secondary{border:1px solid var(--line);background:white;border-radius:11px;padding:8px 12px;color:#655d76;font-size:12px}
+.result{display:none}.reply{background:#f8f6fd;border:1px solid #eee9f8;border-radius:15px;padding:14px;margin-top:10px;line-height:1.75;font-size:15px;white-space:pre-wrap}
+.replytop{display:flex;justify-content:space-between;align-items:center;gap:10px}.label{font-size:12px;color:#756b8b;font-weight:700}
+.notice{font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.feature{background:#faf9fd;border:1px solid var(--line);border-radius:15px;padding:13px}.feature b{font-size:13px}.feature p{font-size:12px;color:var(--muted);line-height:1.5;margin:5px 0 0}
+footer{text-align:center;color:#aaa3b3;font-size:11px;padding:22px 0}
+@media(min-width:600px){.app{padding-top:34px}.panel{padding:22px}}
+</style></head>
+<body><main class="app">
+<header><div class="brand">CHAT WITH HEART · AI</div><div class="hero">会聊天 AI ✨</div><div class="sub">把对方的话发给我，帮你想得更周到、说得更自然。<br>不尬聊，不油腻，真诚又有分寸。</div><div class="pills"><span class="pill">恋爱聊天</span><span class="pill">日常社交</span><span class="pill">表达润色</span></div></header>
+<section class="panel"><h2>对方说了什么？ <span class="hint">粘贴聊天内容即可</span></h2><textarea id="msg" placeholder="例如：对方说「哈哈，你怎么这么会说话」&#10;也可以补充你们的关系、聊天背景……"></textarea></section>
+<section class="panel"><h2>选择回复风格</h2><div class="tags" id="tones">
+<button class="tag active" data-tone="自然真诚">自然真诚</button><button class="tag" data-tone="幽默风趣">幽默风趣</button><button class="tag" data-tone="温柔体贴">温柔体贴</button><button class="tag" data-tone="暧昧一点">暧昧一点</button><button class="tag" data-tone="成熟稳重">成熟稳重</button><button class="tag" data-tone="高情商化解">高情商化解</button><button class="tag" data-tone="简短不刻意">简短不刻意</button></div>
+<button class="primary" id="go">生成高情商回复</button><div class="notice">当前为免费体验原型：回复由本地示例逻辑生成，不会把聊天内容上传。正式接入 AI 后，才能实现更准确的语境理解和个性化回复。</div></section>
+<section class="panel result" id="results"><div class="replytop"><h2 style="margin:0">给你几个回复思路</h2><span class="hint">可复制使用</span></div><div id="answers"></div></section>
+<section class="panel"><h2>聊天小助手</h2><div class="grid"><div class="feature"><b>💬 读懂语气</b><p>结合上下文判断对方表达的情绪，不轻易替对方下结论。</p></div><div class="feature"><b>❤️ 恋爱互动</b><p>从认识、破冰、暧昧到邀约，帮你自然推进关系。</p></div><div class="feature"><b>🌿 日常社交</b><p>应对冷场、拒绝、感谢、道歉和工作沟通。</p></div><div class="feature"><b>✍️ 改写润色</b><p>把生硬的话改得礼貌、清晰、有温度。</p></div></div></section>
+<footer>会聊天 AI · 让表达更自然，让沟通更舒服</footer></main>
+<script>
+let tone='自然真诚';
+document.querySelectorAll('.tag').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tag').forEach(x=>x.classList.remove('active'));b.classList.add('active');tone=b.dataset.tone}));
+function makeReplies(s,t){
+ const x=s.trim();
+ if(!x)return ['先把对方发来的话粘贴进来，我再帮你组织回复。'];
+ const has=x.length>55;
+ const templates={
+ '自然真诚':[`哈哈，懂你的意思。其实我也觉得，聊天最重要的就是轻松、真诚。`,`你这么说我能理解。那你平时也会这么想吗？我还挺想听听你的看法。`,`收到～我不想刻意找话题，想到什么就自然聊什么，舒服最重要。`],
+ '幽默风趣':[`你这句话让我认真想了两秒，看来我得接住这个话题了😂`,`哈哈，你负责抛梗，我努力不让场子冷下来。`,`这个话题有点意思，感觉还能再聊出好几集。`],
+ '温柔体贴':[`我明白你的意思，不用有压力，按你舒服的节奏来就好。`,`谢谢你愿意跟我说这些，我有认真听，也挺在意你的感受。`,`没关系的，慢慢来就好。比起急着得到答案，我更希望彼此都自在。`],
+ '暧昧一点':[`那我是不是可以理解为，我们还可以多一点了解彼此的机会？`,`和你聊天确实挺容易让人忘记时间的。`,`先不急着下结论，给我们一点时间，说不定会有惊喜。`],
+ '成熟稳重':[`我尊重你的想法，也愿意把事情说清楚。我们可以慢慢沟通。`,`你的顾虑我理解。如果你愿意，我们可以找个合适的时间好好聊聊。`,`我觉得坦诚比猜测更重要，有什么想法都可以直接告诉我。`],
+ '高情商化解':[`我理解你的感受，可能刚才表达得不够好。我的本意是……咱们好好说。`,`不用为了这件事为难，咱们把话说开就好，我也愿意听你的想法。`,`你提醒得对，我换个方式表达。比起争对错，我更希望把事情处理好。`],
+ '简短不刻意':[`哈哈，确实。你呢？`,`懂了，那后来呢？`,`有道理，继续说说。`]
+ };
+ let a=templates[t]||templates['自然真诚'];
+ if(/不敢|没见过|不方便|拒绝|不想/.test(x))a=['没关系，我理解你的顾虑，不勉强你。等你觉得合适、自在的时候再说。','理解，安全感和舒服的感觉很重要。我们先正常聊聊就好。','没事的，谢谢你直接告诉我，我尊重你的想法。'];
+ if(/忙|累|加班|睡了|休息/.test(x))a=['那你先忙正事，别太累了，有空再聊。','辛苦啦，记得照顾好自己。等你闲下来我们再说。','今天先好好休息，不用急着回复我。'];
+ if(has)a=[`我认真看了你说的这些，能理解你的意思。${a[0]}`,a[1],a[2]];
+ return a;
+}
+document.getElementById('go').addEventListener('click',()=>{
+ const s=document.getElementById('msg').value;const out=document.getElementById('answers');out.innerHTML='';
+ makeReplies(s,tone).forEach((v,i)=>{const d=document.createElement('div');d.className='reply';const top=document.createElement('div');top.className='replytop';const lab=document.createElement('span');lab.className='label';lab.textContent=['方案一 · 自然接话','方案二 · 延续话题','方案三 · 稳妥表达'][i]||'回复';const c=document.createElement('button');c.className='secondary';c.textContent='复制';c.onclick=()=>{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(v).then(()=>c.textContent='已复制').catch(()=>fallback(v,c))}else fallback(v,c)};const p=document.createElement('div');p.textContent=v;top.append(lab,c);d.append(top,p);out.append(d)});
+ document.getElementById('results').style.display='block';document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});
+});
+function fallback(v,b){const t=document.createElement('textarea');t.value=v;document.body.append(t);t.select();try{document.execCommand('copy');b.textContent='已复制'}catch(e){b.textContent='请手动复制'}t.remove()}
+</script></body></html>
