@@ -1,9 +1,0 @@
-{
-  "desc": "锦绣斗地主 sitemap",
-  "rules": [
-    {
-      "action": "allow",
-      "page": "*"
-    }
-  ]
-}
