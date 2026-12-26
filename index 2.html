@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>高情商回复 · 真人感</title>
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-light: rgba(99, 102, 241, 0.12);
+      --bg: #f1f5f9;
+      --bg-card: #ffffff;
+      --text: #0f172a;
+      --text-secondary: #64748b;
+      --text-muted: #94a3b8;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+    }
+    [data-theme="dark"] {
+      --primary: #818cf8;
+      --primary-light: rgba(129, 140, 248, 0.15);
+      --bg: #0f172a;
+      --bg-card: #1e293b;
+      --text: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border: #334155;
+      --shadow: 0 4px 24px rgba(0,0,0,0.3);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh;
+      transition: background 0.3s, color 0.3s;
+    }
+    .app { max-width: 520px; margin: 0 auto; padding: 0 16px 48px; }
+    .header {
+      position: sticky; top: 0; z-index: 100; background: var(--bg);
+      backdrop-filter: blur(12px); padding: 16px 0 12px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .header-left h1 {
+      font-size: 20px; font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), #a78bfa);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .header-left p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg-card); display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 18px;
+    }
+    .card {
+      background: var(--bg-card); border-radius: var(--radius); padding: 18px; margin-bottom: 14px;
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+    }
+    .label { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 10px; }
+    .scenario-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .scenario-btn, .tone-btn {
+      padding: 10px 6px; border: 1.5px solid var(--border); border-radius: 12px;
+      background: transparent; font-size: 12px; color: var(--text-secondary); cursor: pointer;
+    }
+    .scenario-btn.active, .tone-btn.active {
+      border-color: var(--primary); background: var(--primary-light); color: var(--primary); font-weight: 700;
+    }
+    .tone-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    textarea {
+      width: 100%; min-height: 110px; padding: 14px; border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm); font-size: 15px; font-family: inherit; resize: vertical;
+      outline: none; background: var(--bg); color: var(--text);
+    }
+    textarea:focus { border-color: var(--primary); }
+    .btn {
+      width: 100%; padding: 16px; border: none; border-radius: 14px; font-size: 16px; font-weight: 650;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white;
+      box-shadow: 0 6px 20px rgba(99,102,241,0.4); margin-top: 8px;
+    }
+    .btn-primary:active { transform: scale(0.975); }
+    .btn-secondary {
+      background: var(--bg-card); color: var(--primary); border: 1.5px solid var(--primary); margin-top: 10px;
+    }
+    .result { display: none; margin-top: 16px; }
+    .result.show { display: block; animation: up 0.3s ease; }
+    @keyframes up { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+    .prompt-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; font-size: 13px; line-height: 1.65; color: var(--text-secondary);
+      white-space: pre-wrap; max-height: 260px; overflow-y: auto; margin-bottom: 12px;
+    }
+    .steps { font-size: 13px; color: var(--text-secondary); margin-top: 16px; }
+    .step { display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start; }
+    .num {
+      width: 22px; height: 22px; border-radius: 50%; background: var(--primary); color: #fff;
+      font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .ai-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+    .ai-link {
+      padding: 7px 14px; border-radius: 20px; border: 1px solid var(--border);
+      background: var(--bg); font-size: 13px; color: var(--text); text-decoration: none; font-weight: 500;
+    }
+    .tips { font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 18px; line-height: 1.6; }
+    .footer { text-align: center; margin-top: 28px; font-size: 11px; color: var(--text-muted); opacity: 0.7; }
+    .extra-input {
+      width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 12px;
+      font-size: 14px; background: var(--bg); color: var(--text); outline: none; margin-top: 8px;
+    }
+    .extra-input:focus { border-color: var(--primary); }
+  </style>
+</head>
+<body data-theme="light">
+  <div class="app">
+    <div class="header">
+      <div class="header-left">
+        <h1>高情商回复 · 真人感</h1>
+        <p>不模板 · 有情绪感知 · 像真人说话</p>
+      </div>
+      <button class="icon-btn" id="themeBtn">🌙</button>
+    </div>
+
+    <div class="card">
+      <div class="label">场景</div>
+      <div class="scenario-grid">
+        <button class="scenario-btn active" data-v="职场">职场</button>
+        <button class="scenario-btn" data-v="恋爱">恋爱</button>
+        <button class="scenario-btn" data-v="朋友">朋友</button>
+        <button class="scenario-btn" data-v="客户">客户</button>
+        <button class="scenario-btn" data-v="通用">通用</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label">对方原话（越完整越好）</div>
+      <textarea id="msg" placeholder="把对方发来的消息完整粘贴到这里..."></textarea>
+    </div>
+
+    <div class="card">
+      <div class="label">你希望的感觉</div>
+      <div class="tone-row">
+        <button class="tone-btn active" data-v="自然、有温度、像真人聊天">自然有温度</button>
+        <button class="tone-btn" data-v="专业但不生硬">专业得体</button>
+        <button class="tone-btn" data-v="轻松一点，可以带点幽默">轻松幽默</button>
+        <button class="tone-btn" data-v="温柔、体贴、会哄人">温柔体贴</button>
+        <button class="tone-btn" data-v="简洁直接，不废话">简洁直接</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label">补充说明（可选）</div>
+      <input class="extra-input" id="extra" placeholder="例如：我们刚吵过架 / 对方是领导 / 我想缓和关系..." />
+    </div>
+
+    <button class="btn btn-primary" onclick="gen()">✨ 生成真人感提示词</button>
+
+    <div class="result" id="result">
+      <div class="card">
+        <div class="label">已优化的提示词（复制后发给 AI）</div>
+        <div class="prompt-box" id="box"></div>
+        <button class="btn btn-primary" onclick="copy()">📋 复制提示词</button>
+        <button class="btn btn-secondary" onclick="copy()">复制完成，去找 AI</button>
+
+        <div class="steps">
+          <div class="step"><div class="num">1</div><div>点击上方复制</div></div>
+          <div class="step"><div class="num">2</div><div>打开任意 AI 粘贴发送（推荐顺序）</div></div>
+          <div class="ai-links">
+            <a class="ai-link" href="https://grok.com" target="_blank">Grok（推荐）</a>
+            <a class="ai-link" href="https://claude.ai" target="_blank">Claude</a>
+            <a class="ai-link" href="https://chatgpt.com" target="_blank">ChatGPT</a>
+            <a class="ai-link" href="https://www.deepseek.com" target="_blank">DeepSeek</a>
+          </div>
+          <div class="step"><div class="num">3</div><div>AI 会直接给你 4 条像真人发的回复 + 简单策略</div></div>
+        </div>
+      </div>
+      <p class="tips">这个提示词专门禁止模板句和 AI 腔，强制要求根据对方原话灵活回应</p>
+    </div>
+
+    <div class="footer">高情商回复 · 真人感版 · 本地运行</div>
+  </div>
+
+  <script>
+    let scenario = '职场';
+    let tone = '自然、有温度、像真人聊天';
+    let last = '';
+
+    // 主题
+    const themeBtn = document.getElementById('themeBtn');
+    const saved = localStorage.getItem('eq_theme') || 'light';
+    document.body.dataset.theme = saved;
+    themeBtn.textContent = saved === 'dark' ? '☀️' : '🌙';
+    themeBtn.onclick = () => {
+      const n = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.body.dataset.theme = n;
+      localStorage.setItem('eq_theme', n);
+      themeBtn.textContent = n === 'dark' ? '☀️' : '🌙';
+    };
+
+    document.querySelectorAll('.scenario-btn').forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll('.scenario-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        scenario = b.dataset.v;
+      };
+    });
+    document.querySelectorAll('.tone-btn').forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll('.tone-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        tone = b.dataset.v;
+      };
+    });
+
+    function gen() {
+      const msg = document.getElementById('msg').value.trim();
+      if (!msg) return alert('请先粘贴对方的消息');
+
+      const extra = document.getElementById('extra').value.trim();
+
+      const prompt = `你现在不是 AI，你是一个情商很高、说话很自然的真人。
+
+请根据下面的信息，帮我写聊天回复。
+
+【场景】${scenario}
+【我希望的语气】${tone}
+【对方刚刚发来的原话】
+${msg}
+${extra ? '【额外背景】' + extra : ''}
+
+重要要求（必须遵守）：
+1. 先真正读懂对方这句话的情绪和意图，再回复
+2. 回复必须像真人平时发微信/短信那样说话，口语化、有呼吸感
+3. 严禁使用任何模板句、鸡汤、官方腔、AI腔（比如「首先」「作为」「我理解您的感受，但是」这种生硬结构）
+4. 可以有一点个人态度，但不要攻击或过度讨好
+5. 每条回复控制在 1～3 句话，适合直接复制发送
+6. 根据对方原话的具体内容灵活回应，不要泛泛而谈
+
+请输出：
+- 4 条不同风格但都自然的回复（标记为 回复1～回复4）
+- 最后用 2～3 句话告诉我「接下来可以怎么接」，帮助把对话聊下去
+
+直接开始，不要解释你的思考过程。`;
+
+      last = prompt;
+      document.getElementById('box').textContent = prompt;
+      document.getElementById('result').classList.add('show');
+      document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function copy() {
+      if (!last) return alert('请先生成');
+      navigator.clipboard.writeText(last).then(() => {
+        alert('已复制！现在去 Grok / Claude / ChatGPT 粘贴即可');
+      }).catch(() => {
+        const t = document.createElement('textarea');
+        t.value = last;
+        document.body.appendChild(t);
+        t.select();
+        document.execCommand('copy');
+        document.body.removeChild(t);
+        alert('已复制！现在去 AI 那里粘贴');
+      });
+    }
+  </script>
+</body>
+</html>
