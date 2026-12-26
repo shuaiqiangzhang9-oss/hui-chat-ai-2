@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>高情商回复助手 Pro</title>
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --primary-light: rgba(99, 102, 241, 0.12);
+      --bg: #f1f5f9;
+      --bg-card: #ffffff;
+      --text: #0f172a;
+      --text-secondary: #64748b;
+      --text-muted: #94a3b8;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --danger: #ef4444;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --primary: #818cf8;
+      --primary-hover: #a5b4fc;
+      --primary-light: rgba(129, 140, 248, 0.15);
+      --bg: #0f172a;
+      --bg-card: #1e293b;
+      --text: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border: #334155;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh;
+      transition: background 0.3s, color 0.3s;
+    }
+    .app { max-width: 520px; margin: 0 auto; padding: 0 16px 48px; min-height: 100vh; }
+
+    .header {
+      position: sticky; top: 0; z-index: 100; background: var(--bg);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      padding: 16px 0 12px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .header-left h1 {
+      font-size: 20px; font-weight: 700; letter-spacing: -0.3px;
+      background: linear-gradient(135deg, var(--primary), #a78bfa);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .header-left p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--text-secondary); display: flex;
+      align-items: center; justify-content: center; cursor: pointer; font-size: 18px;
+    }
+    .icon-btn:active { transform: scale(0.92); }
+
+    .tabs {
+      display: flex; gap: 6px; margin: 16px 0 20px; background: var(--bg-card);
+      padding: 5px; border-radius: 14px; border: 1px solid var(--border);
+    }
+    .tab {
+      flex: 1; padding: 10px 0; text-align: center; font-size: 13px; font-weight: 600;
+      border-radius: 10px; border: none; background: transparent; color: var(--text-secondary); cursor: pointer;
+    }
+    .tab.active { background: var(--primary); color: white; box-shadow: 0 2px 8px rgba(99,102,241,0.35); }
+
+    .card {
+      background: var(--bg-card); border-radius: var(--radius); padding: 18px; margin-bottom: 14px;
+      border: 1px solid var(--border); box-shadow: var(--shadow); transition: background 0.3s, border-color 0.3s;
+    }
+    .label {
+      font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 10px;
+      text-transform: uppercase; letter-spacing: 0.4px;
+    }
+
+    .scenario-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .scenario-btn {
+      padding: 11px 4px; border: 1.5px solid var(--border); border-radius: 12px;
+      background: transparent; font-size: 12px; font-weight: 500; color: var(--text-secondary); cursor: pointer;
+    }
+    .scenario-btn.active {
+      border-color: var(--primary); background: var(--primary-light); color: var(--primary); font-weight: 700;
+    }
+
+    textarea {
+      width: 100%; min-height: 110px; padding: 14px; border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm); font-size: 15px; font-family: inherit; resize: vertical;
+      outline: none; background: var(--bg); color: var(--text);
+    }
+    textarea:focus { border-color: var(--primary); }
+    textarea::placeholder { color: var(--text-muted); }
+
+    .tone-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tone-btn {
+      padding: 8px 13px; border-radius: 20px; border: 1.5px solid var(--border);
+      background: transparent; font-size: 13px; color: var(--text-secondary); cursor: pointer;
+    }
+    .tone-btn.active {
+      border-color: var(--primary); background: var(--primary-light); color: var(--primary); font-weight: 600;
+    }
+
+    .generate-btn {
+      width: 100%; padding: 16px; background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white; border: none; border-radius: 14px; font-size: 16px; font-weight: 650;
+      cursor: pointer; margin-top: 6px; box-shadow: 0 6px 20px rgba(99,102,241,0.4);
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .generate-btn:active { transform: scale(0.975); }
+    .generate-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    .loading { display: none; text-align: center; padding: 28px 0; }
+    .loading.show { display: block; }
+    .spinner {
+      width: 32px; height: 32px; border: 3px solid var(--border); border-top-color: var(--primary);
+      border-radius: 50%; animation: spin 0.65s linear infinite; margin: 0 auto 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .result-section { display: none; }
+    .result-section.show { display: block; animation: slideUp 0.35s ease; }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reply-item {
+      background: var(--bg); border-radius: var(--radius-sm); padding: 14px 16px;
+      margin-bottom: 10px; border: 1px solid var(--border); position: relative;
+    }
+    .reply-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .reply-tag {
+      font-size: 11px; font-weight: 600; color: var(--primary);
+      background: var(--primary-light); padding: 3px 8px; border-radius: 6px;
+    }
+    .reply-actions { display: flex; gap: 6px; }
+    .mini-btn {
+      padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg-card); font-size: 12px; color: var(--text-secondary); cursor: pointer;
+    }
+    .mini-btn.copied, .mini-btn.saved { background: var(--success); color: white; border-color: var(--success); }
+    .reply-text { font-size: 15px; line-height: 1.55; color: var(--text); word-break: break-word; }
+
+    .strategy-card {
+      background: linear-gradient(135deg, rgba(99,102,241,0.08), rgba(139,92,246,0.08));
+      border: 1px solid rgba(99,102,241,0.2); border-radius: var(--radius-sm);
+      padding: 14px 16px; margin-top: 12px;
+    }
+    .strategy-title { font-size: 13px; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+    .strategy-list { font-size: 13px; color: var(--text-secondary); line-height: 1.7; padding-left: 18px; }
+    .strategy-list li { margin-bottom: 4px; }
+
+    .fav-empty { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 14px; }
+    .fav-item {
+      background: var(--bg); border-radius: var(--radius-sm); padding: 14px;
+      margin-bottom: 10px; border: 1px solid var(--border);
+    }
+    .fav-text { font-size: 14px; line-height: 1.5; margin-bottom: 10px; color: var(--text); }
+    .fav-footer { display: flex; justify-content: space-between; align-items: center; }
+    .fav-scenario { font-size: 11px; color: var(--text-muted); }
+    .fav-actions { display: flex; gap: 6px; }
+
+    .tips { font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 18px; line-height: 1.6; }
+    .footer { text-align: center; margin-top: 32px; font-size: 11px; color: var(--text-muted); opacity: 0.7; }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .emotion-badge {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 12px;
+      padding: 4px 10px; border-radius: 20px; background: var(--primary-light);
+      color: var(--primary); font-weight: 600; margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body data-theme="light">
+  <div class="app">
+    <div class="header">
+      <div class="header-left">
+        <h1>高情商回复 Pro</h1>
+        <p>智能匹配 · 多轮策略 · 收藏</p>
+      </div>
+      <button class="icon-btn" id="themeBtn" title="切换主题">🌙</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-panel="generate">生成回复</button>
+      <button class="tab" data-panel="favorites">我的收藏</button>
+    </div>
+
+    <!-- 生成面板 -->
+    <div class="panel active" id="panel-generate">
+      <div class="card">
+        <div class="label">选择场景</div>
+        <div class="scenario-grid">
+          <button class="scenario-btn active" data-scenario="work">职场</button>
+          <button class="scenario-btn" data-scenario="love">恋爱</button>
+          <button class="scenario-btn" data-scenario="friend">朋友</button>
+          <button class="scenario-btn" data-scenario="customer">客户</button>
+          <button class="scenario-btn" data-scenario="general">通用</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label">对方发来的消息</div>
+        <textarea id="inputMsg" placeholder="把对方的消息粘贴到这里...&#10;支持识别情绪关键词，生成更贴合的回复"></textarea>
+      </div>
+
+      <div class="card">
+        <div class="label">希望的语气</div>
+        <div class="tone-row">
+          <button class="tone-btn active" data-tone="empathy">共情温和</button>
+          <button class="tone-btn" data-tone="professional">专业得体</button>
+          <button class="tone-btn" data-tone="humor">轻松幽默</button>
+          <button class="tone-btn" data-tone="sweet">温柔体贴</button>
+        </div>
+      </div>
+
+      <button class="generate-btn" id="generateBtn" onclick="generateReplies()">
+        <span>✨</span> 生成高情商回复
+      </button>
+
+      <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <div style="font-size:13px;color:var(--text-secondary);">正在智能分析并生成...</div>
+      </div>
+
+      <div class="result-section" id="resultSection">
+        <div class="card" style="margin-top:18px;">
+          <div class="label">推荐回复</div>
+          <div id="emotionBadge" class="emotion-badge" style="display:none;"></div>
+          <div id="replyList"></div>
+          <div class="strategy-card" id="strategyCard" style="display:none;">
+            <div class="strategy-title">🎯 多轮对话策略建议</div>
+            <ul class="strategy-list" id="strategyList"></ul>
+          </div>
+        </div>
+        <p class="tips">
+          高情商公式：先认同情绪 → 再表达立场 → 最后给出口<br>
+          以上仅供参考，请根据真实关系微调
+        </p>
+      </div>
+    </div>
+
+    <!-- 收藏面板 -->
+    <div class="panel" id="panel-favorites">
+      <div class="card">
+        <div class="label">已收藏的回复</div>
+        <div id="favList">
+          <div class="fav-empty">还没有收藏任何回复<br>生成后点击「收藏」即可保存</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">高情商回复助手 Pro · 本地运行 · 数据仅存本机</div>
+  </div>
+
+  <script>
+    let currentScenario = 'work';
+    let currentTone = 'empathy';
+    let favorites = JSON.parse(localStorage.getItem('eq_favorites') || '[]');
+
+    // 主题
+    const themeBtn = document.getElementById('themeBtn');
+    const savedTheme = localStorage.getItem('eq_theme') || 'light';
+    document.body.setAttribute('data-theme', savedTheme);
+    themeBtn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+    themeBtn.addEventListener('click', () => {
+      const next = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.body.setAttribute('data-theme', next);
+      localStorage.setItem('eq_theme', next);
+      themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
+    });
+
+    // Tab
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('panel-' + tab.dataset.panel).classList.add('active');
+        if (tab.dataset.panel === 'favorites') renderFavorites();
+      });
+    });
+
+    // 场景 & 语气
+    document.querySelectorAll('.scenario-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.scenario-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentScenario = btn.dataset.scenario;
+      });
+    });
+    document.querySelectorAll('.tone-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tone-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTone = btn.dataset.tone;
+      });
+    });
+
+    // 情绪检测
+    function detectEmotion(msg) {
+      const rules = [
+        { keywords: /生气|愤怒|火大|气死|无语|服了|离谱|过分|怎么能|凭什么/, emotion: '愤怒/不满', icon: '😠', key: '愤怒' },
+        { keywords: /难过|伤心|心痛|委屈|哭|失望|心累|难受|郁闷/, emotion: '难过/委屈', icon: '😢', key: '难过' },
+        { keywords: /着急|催|什么时候|进度|好了吗|快点|赶紧/, emotion: '着急/催促', icon: '⏰', key: '着急' },
+        { keywords: /帮|麻烦|可以吗|能不能|求|拜托|请/, emotion: '请求帮助', icon: '🙏', key: '请求' },
+        { keywords: /对不起|抱歉|不好意思|原谅|错了/, emotion: '道歉', icon: '🙇', key: '道歉' },
+        { keywords: /谢谢|感谢|辛苦|太好了|棒/, emotion: '感谢/正面', icon: '😊', key: '感谢' },
+        { keywords: /无聊|没意思|不知道聊什么|冷场/, emotion: '无聊/冷场', icon: '😐', key: '无聊' },
+        { keywords: /喜欢|爱|想你|宝贝|亲爱的/, emotion: '亲密/爱意', icon: '💕', key: '亲密' },
+        { keywords: /加班|忙|累|压力|卷/, emotion: '忙碌/压力', icon: '💼', key: '忙碌' },
+        { keywords: /投诉|退款|差评|问题|故障|坏了/, emotion: '投诉/问题', icon: '⚠️', key: '投诉' },
+      ];
+      for (const r of rules) {
+        if (r.keywords.test(msg)) return r;
+      }
+      return { emotion: '中性/常规', icon: '💬', key: 'default' };
+    }
+
+    // 回复库
+    const replyBank = {
+      work: {
+        empathy: {
+          default: [
+            "理解您的考虑，这件事确实需要再确认一下细节。我这边马上整理清楚再跟您同步。",
+            "谢谢您提醒，我这边也意识到这个问题了。我会优先处理，有进展第一时间告诉您。",
+            "您说得对，之前的安排确实有考虑不周的地方。我重新调整一下方案，下午给您新版本。",
+            "收到，这个点我之前确实没想到。感谢您指出，我这就去核实并跟进。",
+            "完全理解您的担心。我这边会把风险点再梳理一遍，确保稳妥后再推进。"
+          ],
+          愤怒: [
+            "非常理解您现在的心情，之前的处理确实有不到位的地方，我真诚道歉。我立刻亲自跟进，今天内给您明确反馈。",
+            "您说得对，这件事我们处理得不够及时。我现在就去协调资源，优先解决您的问题。"
+          ],
+          着急: [
+            "理解您着急，我这边已经在加急处理了。预计今天内会有明确结果，到时第一时间同步您。",
+            "收到，我明白这件事的紧迫性。我现在就去推进，有进展马上告诉您。"
+          ],
+          请求: [
+            "好的，我明白您的需求了。我这边会尽快安排，预计明天下午前给您结果。",
+            "收到，这件事我来跟进。有任何需要我配合的地方随时说。"
+          ]
+        },
+        professional: {
+          default: [
+            "收到，我会在今天下班前完成并同步结果。",
+            "明白您的要求，我先按这个方向准备，有问题随时沟通。",
+            "好的，我先梳理相关资料，预计明天下午前给您初步方案。",
+            "这个建议很有价值，我会纳入考虑并在下次会议中一起讨论。",
+            "已记录，我会按优先级处理，完成后立即反馈。"
+          ],
+          着急: [
+            "收到，我已将此事设为最高优先级，今日内给您明确回复。",
+            "理解时效要求，我现在就启动处理，完成后立即同步。"
+          ]
+        },
+        humor: {
+          default: [
+            "哈哈，您这一提醒我才发现自己刚才有点「想当然」了，马上调整！",
+            "收到收到，我这就「紧急刹车」重新规划路线～",
+            "懂了懂了，之前的方案有点「理想化」，我这就落地一点。",
+            "好的老板，我这就去「修修补补」，保证下次更靠谱。"
+          ]
+        },
+        sweet: {
+          default: [
+            "谢谢您的耐心提醒，我这边马上认真处理，不让您操心。",
+            "理解您的顾虑，我会更仔细一点，尽量给您省心的结果。",
+            "收到啦，我会把这件事放在优先位置，有结果第一时间告诉您。"
+          ]
+        }
+      },
+      love: {
+        empathy: {
+          default: [
+            "我能感受到你现在的心情，确实是我考虑不周。我们好好聊聊好吗？",
+            "对不起让你有这种感觉了，我不是故意的。你愿意告诉我更多吗？我想理解你。",
+            "听你这么说我心里也不好受。我在意你，所以更想把这件事说清楚。",
+            "我明白你为什么会生气，换位思考的话我也会有同样的感受。",
+            "谢谢你愿意跟我说这些。你的感受对我很重要，我们一起想办法好不好？"
+          ],
+          愤怒: [
+            "我知道你现在很生气，换我可能也会。对不起，是我没处理好。你愿意给我一个解释和弥补的机会吗？",
+            "你的怒气我收到了。我不是想辩解，只是想认真听你说完，然后我们一起想办法。"
+          ],
+          难过: [
+            "听到你这样说我好心疼。你愿意让我抱抱你吗？或者我们找个安静的地方好好说。",
+            "对不起让你难受了。你的情绪对我很重要，我想陪你一起度过这个低落的时刻。"
+          ],
+          亲密: [
+            "我也想你呀。今天过得怎么样？有没有想跟我分享的小事？",
+            "收到你的喜欢了，心里暖暖的。我也超级在意你。"
+          ]
+        },
+        professional: {
+          default: [
+            "我理解你的想法，这件事我们可以一起商量一个双方都舒服的方式。",
+            "你说的有道理，我之前确实没站在你的角度想。我们重新沟通一下？",
+            "感谢你坦诚告诉我，这样我们才能真正解决问题。"
+          ]
+        },
+        humor: {
+          default: [
+            "哎呀，我这大聪明又犯傻了是吧？快教教我怎么哄你好不好～",
+            "收到你的「警告」，我立刻进入反思模式，争取早日毕业成合格对象！",
+            "哈哈哈你生气的样子也好可爱……好啦好啦我错了，怎么补偿你？"
+          ],
+          愤怒: [
+            "收到！怒气值已检测完毕，正在启动「高级哄人模式」……请问需要甜言蜜语还是实际行动？",
+            "好的好的，我宣布无条件投降，请指示如何才能让你消气～"
+          ]
+        },
+        sweet: {
+          default: [
+            "宝宝，对不起让你不开心了。你的感受对我来说比什么都重要。",
+            "我知道错了，不想让你一个人憋着。抱抱你，我们一起解决好吗？",
+            "听你这么说我好心疼。以后我会更细心一点，不让你受委屈。",
+            "谢谢你还愿意跟我说这些。我很珍惜你，也想成为让你安心的人。"
+          ],
+          难过: [
+            "心疼你。不管发生什么，我都在这里。想哭就靠着我，想说就说，我听着。",
+            "你不用一个人扛着。有我在，我们一起面对好不好？"
+          ]
+        }
+      },
+      friend: {
+        empathy: {
+          default: [
+            "理解你现在的心情，换我可能也一样难受。需要我陪你聊聊吗？",
+            "听起来确实挺烦的。你已经很努力了，别太苛责自己。",
+            "谢谢你愿意跟我说这些。有什么我能帮上忙的随时叫我。",
+            "这事儿放谁身上都不好受。你先照顾好自己，其他的慢慢来。"
+          ],
+          难过: [
+            "听到你这样说我好心疼。你对朋友那么好，自己也要好好照顾自己呀。",
+            "有什么事都可以跟我说，我永远是你的树洞和后盾。"
+          ],
+          无聊: [
+            "哈哈那我们来整点有意思的？最近有什么想吐槽的或者想安利的吗？",
+            "冷场是吧？那我先抛个话题——你最近刷到什么离谱的事没？"
+          ]
+        },
+        professional: {
+          default: [
+            "我明白你的意思了。如果需要建议或者帮忙，随时说。",
+            "这个情况确实有点复杂，你有考虑过下一步怎么做吗？",
+            "感谢你信任我跟我说这些。我站在你这边。"
+          ]
+        },
+        humor: {
+          default: [
+            "兄弟/姐妹，这波属实让人血压升高啊。需要我远程陪你骂两句不？",
+            "懂了，今天的剧本有点虐。要不要晚上整点好的缓缓？",
+            "哈哈哈这剧情我都替你着急。需要军师在线支招吗？"
+          ]
+        },
+        sweet: {
+          default: [
+            "听到你这样说我好心疼。你对朋友那么好，自己也要好好照顾自己呀。",
+            "有什么事都可以跟我说，我永远是你的树洞和后盾。",
+            "你已经很棒了，别给自己太大压力。我会一直支持你的。"
+          ]
+        }
+      },
+      customer: {
+        empathy: {
+          default: [
+            "非常理解您的感受，给您带来不便我们深表歉意。我们马上帮您处理。",
+            "谢谢您反馈这个问题，您的体验对我们非常重要。我立刻为您跟进。",
+            "完全理解您为什么会着急，我们会优先处理您的需求。",
+            "抱歉让您有不好的体验。我们会认真对待并尽快给您满意的答复。"
+          ],
+          愤怒: [
+            "非常抱歉给您带来了这么糟糕的体验，您的愤怒我们完全理解。我现在就为您升级处理，并在今天内给您明确解决方案。",
+            "您说得对，这件事我们做得不够好。我代表团队向您诚恳道歉，并立刻启动最高优先级处理。"
+          ],
+          投诉: [
+            "非常抱歉给您带来不便。我已详细记录您的问题，会立即转交专人处理，并在处理后主动联系您确认结果。",
+            "感谢您的反馈，这帮助我们改进。我马上为您跟进，预计今天内给您答复。"
+          ]
+        },
+        professional: {
+          default: [
+            "收到您的反馈，我们会在1个工作日内给您明确回复。",
+            "感谢您的耐心，我已记录问题并提交相关部门加急处理。",
+            "好的，我先帮您核实具体情况，核实后第一时间联系您。"
+          ]
+        },
+        humor: {
+          default: [
+            "哈哈，这锅我们背！马上给您安排最强售后支援～",
+            "收到您的「挑战书」，我们立刻进入紧急响应模式！"
+          ]
+        },
+        sweet: {
+          default: [
+            "真的很抱歉让您感到不便，我们会尽快处理好，不让您再操心。",
+            "谢谢您还愿意给我们机会改进。我们会认真对待您的每一个反馈。"
+          ]
+        }
+      },
+      general: {
+        empathy: {
+          default: [
+            "我理解你的感受，这件事确实不容易。需要我怎么帮你？",
+            "谢谢你告诉我这些。你的心情我收到了。",
+            "听起来挺让人难受的。你已经很努力了。",
+            "我能体会到你为什么会这样想。我们一起看看有什么办法。"
+          ]
+        },
+        professional: {
+          default: [
+            "明白了，我会认真考虑你说的这些。",
+            "谢谢你的反馈，这对我们很有帮助。",
+            "我理解你的立场，我们再沟通一下细节。"
+          ]
+        },
+        humor: {
+          default: [
+            "哈哈哈懂了，这波属实有点扎心。需要我陪你缓缓吗？",
+            "收到！我已启动「高情商模式」，请指示下一步～"
+          ]
+        },
+        sweet: {
+          default: [
+            "谢谢你愿意跟我说这些，你的感受对我很重要。",
+            "我在这里陪着你，有什么都可以慢慢说。",
+            "你已经很不容易了，别太为难自己。"
+          ]
+        }
+      }
+    };
+
+    // 多轮策略
+    const strategyBank = {
+      work: {
+        愤怒: ["先真诚道歉并承担责任，不辩解", "给出明确的解决时间点（今天内/明天前）", "后续主动同步进度，避免对方再次追问", "问题解决后可简短复盘，展示改进"],
+        着急: ["先回应「已收到并重视」", "给出可预期的时间节点", "如果确实需要时间，提前说明原因 + 中间进度", "完成后主动汇报，而不是等对方来问"],
+        default: ["先确认理解对方诉求", "给出清晰行动或时间", "保持适度同步，不让对方感觉被晾着", "有结果时主动闭环"]
+      },
+      love: {
+        愤怒: ["先接住情绪（「我知道你生气了」），不要急着讲道理", "承认自己的问题，不急着解释动机", "给对方空间，但也表达「我在，随时可以聊」", "情绪平复后，再一起讨论如何避免下次"],
+        难过: ["优先陪伴和共情，而不是立刻「解决问题」", "用「我」开头表达感受，减少指责感", "问「需要我做什么」而不是直接给建议", "事后可以制造一点小惊喜或仪式感来修复"],
+        亲密: ["积极回应对方的情感表达", "分享自己的日常或小情绪，保持双向", "适时提出见面/语音，把文字升温", "记住对方提过的小事，后续再提会很加分"],
+        default: ["先共情，再表达自己的立场", "避免「你总是」「你从不」这种绝对化语言", "冲突后记得「修复动作」（拥抱、道歉、小礼物）", "保持适度主动，但不失自我"]
+      },
+      friend: {
+        难过: ["先当好树洞，少给「你应该怎样」的建议", "表达「我在」比给解决方案更重要", "可以约线下见面或一起做点轻松的事", "后续偶尔关心一下进度，但不要频繁追问"],
+        无聊: ["主动抛一个轻松话题或分享有趣内容", "提议一起做点什么（看电影、游戏、吃饭）", "用幽默化解冷场，但不要过度表演", "如果对方状态低落，适时切换到倾听模式"],
+        default: ["保持适度关心，但不越界", "分享和倾听保持平衡", "关键时刻出现，平时不打扰", "记住对方的大事和偏好"]
+      },
+      customer: {
+        愤怒: ["第一时间道歉 + 承担责任", "给出具体处理人和时间", "处理过程中主动同步进度", "解决后可适当补偿 + 感谢反馈"],
+        投诉: ["认真记录问题，不打断", "确认理解后复述一遍（让对方感到被听见）", "给出明确处理路径和时间", "闭环后回访，确认满意度"],
+        default: ["快速响应，让对方感觉被重视", "语言专业但有温度", "能解决的立刻解决，不能的给替代方案", "始终把「客户体验」放在第一位"]
+      },
+      general: {
+        default: ["先认同对方的情绪或立场", "再清晰表达自己的想法", "最后给出可执行的下一步或出口", "保持尊重，即使意见不同"]
+      }
+    };
+
+    function getReplies(scenario, tone, emotionKey) {
+      const bank = replyBank[scenario]?.[tone] || replyBank.general.empathy;
+      let list = [];
+      if (emotionKey && bank[emotionKey]) list = [...bank[emotionKey]];
+      if (bank.default) list = [...list, ...bank.default];
+      if (list.length === 0) list = replyBank.general.empathy.default;
+      return [...new Set(list)].sort(() => Math.random() - 0.5).slice(0, 4);
+    }
+
+    function getStrategy(scenario, emotionKey) {
+      const s = strategyBank[scenario] || strategyBank.general;
+      return s[emotionKey] || s.default || strategyBank.general.default;
+    }
+
+    function generateReplies() {
+      const msg = document.getElementById('inputMsg').value.trim();
+      if (!msg) { alert('请先输入对方的消息哦～'); return; }
+
+      const btn = document.getElementById('generateBtn');
+      const loading = document.getElementById('loading');
+      const resultSection = document.getElementById('resultSection');
+      const replyList = document.getElementById('replyList');
+      const emotionBadge = document.getElementById('emotionBadge');
+      const strategyCard = document.getElementById('strategyCard');
+      const strategyList = document.getElementById('strategyList');
+
+      btn.disabled = true;
+      loading.classList.add('show');
+      resultSection.classList.remove('show');
+
+      setTimeout(() => {
+        const detected = detectEmotion(msg);
+        const emotionKey = detected.key;
+        const replies = getReplies(currentScenario, currentTone, emotionKey);
+        const strategies = getStrategy(currentScenario, emotionKey);
+
+        emotionBadge.style.display = 'inline-flex';
+        emotionBadge.innerHTML = `${detected.icon} 检测到情绪：${detected.emotion}`;
+
+        const toneNames = { empathy: '共情温和', professional: '专业得体', humor: '轻松幽默', sweet: '温柔体贴' };
+
+        replyList.innerHTML = replies.map((text, i) => `
+          <div class="reply-item">
+            <div class="reply-meta">
+              <span class="reply-tag">建议 ${i + 1} · ${toneNames[currentTone]}</span>
+              <div class="reply-actions">
+                <button class="mini-btn" onclick="saveFavorite(this, \`${text.replace(/`/g, '\\`')}\`, '${currentScenario}')">收藏</button>
+                <button class="mini-btn" onclick="copyReply(this, \`${text.replace(/`/g, '\\`')}\`)">复制</button>
+              </div>
+            </div>
+            <div class="reply-text">${text}</div>
+          </div>
+        `).join('');
+
+        strategyList.innerHTML = strategies.map(s => `<li>${s}</li>`).join('');
+        strategyCard.style.display = 'block';
+
+        loading.classList.remove('show');
+        resultSection.classList.add('show');
+        btn.disabled = false;
+        resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 500 + Math.random() * 400);
+    }
+
+    function copyReply(btn, text) {
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = '已复制';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('copied'); }, 1500);
+      }).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        btn.textContent = '已复制'; btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('copied'); }, 1500);
+      });
+    }
+
+    function saveFavorite(btn, text, scenario) {
+      if (favorites.some(f => f.text === text)) { alert('已经收藏过这条了～'); return; }
+      favorites.unshift({ text, scenario, time: new Date().toLocaleString('zh-CN') });
+      localStorage.setItem('eq_favorites', JSON.stringify(favorites));
+      btn.textContent = '已收藏';
+      btn.classList.add('saved');
+      setTimeout(() => { btn.textContent = '收藏'; btn.classList.remove('saved'); }, 1500);
+    }
+
+    function deleteFavorite(index) {
+      if (!confirm('确定删除这条收藏吗？')) return;
+      favorites.splice(index, 1);
+      localStorage.setItem('eq_favorites', JSON.stringify(favorites));
+      renderFavorites();
+    }
+
+    function renderFavorites() {
+      const list = document.getElementById('favList');
+      if (favorites.length === 0) {
+        list.innerHTML = `<div class="fav-empty">还没有收藏任何回复<br>生成后点击「收藏」即可保存</div>`;
+        return;
+      }
+      const scenarioNames = { work: '职场', love: '恋爱', friend: '朋友', customer: '客户', general: '通用' };
+      list.innerHTML = favorites.map((f, i) => `
+        <div class="fav-item">
+          <div class="fav-text">${f.text}</div>
+          <div class="fav-footer">
+            <span class="fav-scenario">${scenarioNames[f.scenario] || f.scenario} · ${f.time}</span>
+            <div class="fav-actions">
+              <button class="mini-btn" onclick="copyReply(this, \`${f.text.replace(/`/g, '\\`')}\`)">复制</button>
+              <button class="mini-btn" onclick="deleteFavorite(${i})" style="color:var(--danger);">删除</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('inputMsg').addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') generateReplies();
+    });
+  </script>
+</body>
+</html>
