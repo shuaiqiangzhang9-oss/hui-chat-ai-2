@@ -1,9 +1,0 @@
-<view class="panel">
- <view style="text-align:center;color:#ffe08a">房间号：{{room}}　你是 {{seat+1}} 号位</view>
- <view style="text-align:center;margin:24rpx 0">当前出牌：{{turnLabel}}</view>
- <view style="text-align:center;margin:20rpx 0">{{message}}</view>
- <view style="display:flex;justify-content:space-around"><view wx:for="{{players}}" wx:key="seat">玩家{{item.seat+1}}<br/>剩余 {{item.count}} 张</view></view>
- <view style="margin-top:42rpx;text-align:center">你的手牌</view>
- <view><text wx:for="{{hand}}" wx:key="idx" class="card {{item.s==='♥'||item.s==='♦'?'red':''}} {{selected[index]?'selected':''}}" data-index="{{index}}" bindtap="toggle">{{item.joker||item.r}}{{item.s}}</text></view>
- <button class="btn" bindtap="play">出牌</button><button class="btn" bindtap="pass">不要</button>
-</view>
